@@ -1,0 +1,62 @@
+# Settings Golden reads at run time (golden/config.py). Change a rule here, not in the code.
+#
+# The plan itself (deductible, out-of-pocket maximum, coinsurance, copays, what is excluded) is NOT set here:
+# it is read from each plan's Evidence of Coverage (golden/eoc.py), and every quoted sentence is checked
+# word for word against that document. These are the settings that come from California and federal law,
+# or that tune the models. Each legal value names its source; check the current text before relying on it.
+
+models:                      # the SIE model for each step; swap one here to try another
+  ocr: zai-org/GLM-OCR
+  ocr_fallback: lightonai/LightOnOCR-3-4B   # re-read with this when the rows do not add up to the bill's total
+  pdf: docling
+  embed: BAAI/bge-m3
+  rerank: Qwen/Qwen3-Reranker-4B
+  translate: tencent/Hy-MT2-1.8B
+  guard: Qwen/Qwen3Guard-Gen-4B
+
+law:
+  # Surprise bills. Non-emergency care from an out-of-network professional at an in-network facility:
+  # the patient pays in-network cost sharing only, unless they gave written consent in advance.
+  # AB 72 (2016): Health and Safety Code 1371.9 (DMHC plans), Insurance Code 10112.8 (CDI policies).
+  surprise_bill_nonemergency: "California AB 72 (Health and Safety Code section 1371.9; Insurance Code section 10112.8)"
+  # Emergency care: in-network cost sharing, whoever the provider is.
+  surprise_bill_emergency: "the federal No Surprises Act (42 U.S.C. 300gg-111) and Health and Safety Code section 1371.4"
+  # Preventive care from in-network providers: no cost sharing.
+  preventive: "the Affordable Care Act (42 U.S.C. 300gg-13) and Health and Safety Code section 1367.002"
+  # Insulin: at most $35 for a 30-day supply. SB 40 (2025). Large group from 2026; individual and small group from 2027.
+  insulin_cap:
+    cents_per_30_days: 3500
+    source: "California SB 40 (2025)"
+    starts:
+      large_group: 2026-01-01
+      small_group: 2027-01-01
+      individual: 2027-01-01
+  # Federal ceiling on in-network out-of-pocket costs for 2026 (Marketplace Integrity and Affordability final rule, June 2025).
+  oop_ceiling_2026_cents:
+    self_only: 1060000
+    family: 2120000
+
+# Hospital Fair Pricing Act (Health and Safety Code 127400 and following, as amended by AB 1020, 2021).
+fair_pricing:
+  fpl_pct_limit: 400                 # at or below 400% of the federal poverty level
+  high_cost_income_pct: 10           # "high medical costs": out-of-pocket costs above 10% of family income
+  collections_wait_days: 180         # no credit reporting or lawsuit before 180 days after the first bill
+  # 2026 federal poverty guideline (48 states), as 400% thresholds are published: $63,840 for one, $132,000 for four.
+  fpl_2026_first_person: 15960
+  fpl_2026_each_additional: 5680
+
+# Escalation. DMHC-regulated plans: grievance to the plan, take part for 30 days, then a complaint or an
+# Independent Medical Review with the DMHC, within 6 months of the plan's decision. CDI-regulated policies:
+# the same 30 days with the insurer, then the CDI.
+escalation:
+  plan_grievance_wait_days: 30
+  regulator_filing_months: 6
+  grievance_window_days: 180         # the time an EOC gives to file a grievance; check the member's own EOC
+
+# Outgoing messages (golden/messages.py): hold a translation whose back-translation drifts
+translation:
+  back_translation_min_similarity: 0.80
+
+# Family messages (golden/conversation.py): below this reranker score no intent fits, and the message goes to a person
+conversation:
+  intent_min_score: 0.3

@@ -1,0 +1,25 @@
+[project]
+name = "golden"
+version = "0.1.0"
+description = "Checks a California family's health claim line by line against the plan's Evidence of Coverage and California law, and drafts the letters"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "sie-sdk>=0.11.6",
+    "python-dotenv>=1.0",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "cryptography>=42",
+    "pillow>=10",
+]
+
+[project.optional-dependencies]
+docs = ["reportlab>=4"]
+dev = ["pytest>=8", "reportlab>=4"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["golden*"]

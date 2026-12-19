@@ -1,0 +1,1 @@
+Golden seal public key (Ed25519, base64): a09GFpqE2AfyTBzVbUs7ofB8nn7aIf5EFxg+Pk5Lbs0=
