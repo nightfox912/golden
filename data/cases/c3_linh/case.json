@@ -1,0 +1,238 @@
+{
+ "id": "c3_linh",
+ "synthetic": true,
+ "note": "Synthetic demo case. Every person, provider, plan and company in it is fictional.",
+ "family": {
+  "contact": "Trần Minh (son)",
+  "language": "vi",
+  "city": "Westminster",
+  "household": {
+   "size": 2,
+   "income": 5800000
+  }
+ },
+ "patient": {
+  "name": "Nguyễn Thị Linh",
+  "age": 61
+ },
+ "facility": {
+  "name": "Harbor Lights Medical Center, Westminster (fictional)",
+  "network": "in",
+  "account": "HL-551920"
+ },
+ "plan": {
+  "eoc": "sequoia_bay_hmo_1500.txt",
+  "member_id": "SHP-2210457"
+ },
+ "encounter": {
+  "type": "Emergency, admitted as inpatient",
+  "emergency": true,
+  "admitted": true,
+  "from": "2026-11-02",
+  "to": "2026-11-06",
+  "diagnosis": "Pneumonia, unspecified organism (J18.9)",
+  "consent_to_out_of_network": false
+ },
+ "bill": [
+  {
+   "id": "L1",
+   "date": "2026-11-02",
+   "code": "0450",
+   "description": "Emergency room visit, level 5",
+   "kind": "er",
+   "billed": 410000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L2",
+   "date": "2026-11-02",
+   "code": "0120",
+   "description": "Room and board, 4 days",
+   "kind": "room",
+   "billed": 1680000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L3",
+   "date": "2026-11-02",
+   "code": "0250",
+   "description": "Pharmacy",
+   "kind": "pharmacy",
+   "billed": 324000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L4",
+   "date": "2026-11-03",
+   "code": "0410",
+   "description": "Respiratory therapy",
+   "kind": "therapy",
+   "billed": 118000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L5",
+   "date": "2026-11-02",
+   "code": "71046",
+   "description": "Chest x-ray, 2 views",
+   "kind": "imaging",
+   "billed": 42000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L6",
+   "date": "2026-11-02",
+   "code": "0300",
+   "description": "Laboratory",
+   "kind": "lab",
+   "billed": 135000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L7",
+   "date": "2026-11-02",
+   "code": "99223",
+   "description": "Hospitalist: admission and daily visits",
+   "kind": "professional",
+   "billed": 164000,
+   "provider": "Dr. Anh Pham, MD (fictional)",
+   "network": "in"
+  },
+  {
+   "id": "L8",
+   "date": "2026-11-02",
+   "code": "0994",
+   "description": "Television and telephone",
+   "kind": "comfort",
+   "billed": 6000,
+   "provider": "",
+   "network": "in"
+  }
+ ],
+ "eob": {
+  "claim_no": "SHP-26-3318806",
+  "date": "2026-12-01",
+  "before": {
+   "deductible_met": 150000,
+   "oop_met": 524000
+  },
+  "lines": [
+   {
+    "line_id": "L1",
+    "allowed": 165000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 49500,
+    "not_covered": 0,
+    "plan_paid": 115500,
+    "patient": 49500,
+    "remark": ""
+   },
+   {
+    "line_id": "L2",
+    "allowed": 840000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 252000,
+    "not_covered": 0,
+    "plan_paid": 588000,
+    "patient": 252000,
+    "remark": ""
+   },
+   {
+    "line_id": "L3",
+    "allowed": 91000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 27300,
+    "not_covered": 0,
+    "plan_paid": 63700,
+    "patient": 27300,
+    "remark": ""
+   },
+   {
+    "line_id": "L4",
+    "allowed": 39000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 11700,
+    "not_covered": 0,
+    "plan_paid": 27300,
+    "patient": 11700,
+    "remark": ""
+   },
+   {
+    "line_id": "L5",
+    "allowed": 9500,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 2850,
+    "not_covered": 0,
+    "plan_paid": 6650,
+    "patient": 2850,
+    "remark": ""
+   },
+   {
+    "line_id": "L6",
+    "allowed": 26000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 7800,
+    "not_covered": 0,
+    "plan_paid": 18200,
+    "patient": 7800,
+    "remark": ""
+   },
+   {
+    "line_id": "L7",
+    "allowed": 61000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 18300,
+    "not_covered": 0,
+    "plan_paid": 42700,
+    "patient": 18300,
+    "remark": ""
+   },
+   {
+    "line_id": "L8",
+    "allowed": 0,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 6000,
+    "plan_paid": 0,
+    "patient": 6000,
+    "remark": "Personal comfort item: not covered"
+   }
+  ]
+ },
+ "grievance": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "expected": {
+  "expected_patient": 82000,
+  "eob_patient": 375450,
+  "overcharged": 293450,
+  "causes": [
+   "oop_max"
+  ],
+  "surprise_not_owed": 0,
+  "fair_pricing_eligible": false
+ }
+}

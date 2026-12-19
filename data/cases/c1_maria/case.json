@@ -1,0 +1,262 @@
+{
+ "id": "c1_maria",
+ "synthetic": true,
+ "note": "Synthetic demo case. Every person, provider, plan and company in it is fictional.",
+ "family": {
+  "contact": "María Hernández (self)",
+  "language": "es",
+  "city": "Fresno",
+  "household": {
+   "size": 3,
+   "income": 4100000
+  }
+ },
+ "patient": {
+  "name": "María Hernández",
+  "age": 47
+ },
+ "facility": {
+  "name": "Valley Oak Medical Center, Fresno (fictional)",
+  "network": "in",
+  "account": "VO-2026-118734"
+ },
+ "plan": {
+  "eoc": "poppy_state_valley_hmo_2000.txt",
+  "member_id": "PSH-4471902"
+ },
+ "encounter": {
+  "type": "Emergency, admitted as inpatient",
+  "emergency": true,
+  "admitted": true,
+  "from": "2026-10-03",
+  "to": "2026-10-05",
+  "diagnosis": "Acute appendicitis (K35.80)",
+  "consent_to_out_of_network": false
+ },
+ "bill": [
+  {
+   "id": "L1",
+   "date": "2026-10-03",
+   "code": "0450",
+   "description": "Emergency room visit, level 4",
+   "kind": "er",
+   "billed": 385000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L2",
+   "date": "2026-10-03",
+   "code": "74177",
+   "description": "CT abdomen and pelvis with contrast",
+   "kind": "imaging",
+   "billed": 294000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L3",
+   "date": "2026-10-03",
+   "code": "0300",
+   "description": "Laboratory: metabolic panel and blood count",
+   "kind": "lab",
+   "billed": 48600,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L4",
+   "date": "2026-10-03",
+   "code": "0120",
+   "description": "Room and board, semi-private, 2 days",
+   "kind": "room",
+   "billed": 980000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L5",
+   "date": "2026-10-04",
+   "code": "0360",
+   "description": "Operating room services",
+   "kind": "facility",
+   "billed": 1420000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L6",
+   "date": "2026-10-04",
+   "code": "0250",
+   "description": "Pharmacy",
+   "kind": "pharmacy",
+   "billed": 196000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L7",
+   "date": "2026-10-04",
+   "code": "44970",
+   "description": "Laparoscopic appendectomy, surgeon",
+   "kind": "professional",
+   "billed": 420000,
+   "provider": "Dr. Elena Ruiz, MD (fictional)",
+   "network": "in"
+  },
+  {
+   "id": "L8",
+   "date": "2026-10-04",
+   "code": "00840",
+   "description": "Anesthesia for abdominal surgery",
+   "kind": "anesthesia",
+   "billed": 310000,
+   "provider": "Central Valley Anesthesia Partners (fictional)",
+   "network": "out"
+  },
+  {
+   "id": "L9",
+   "date": "2026-10-03",
+   "code": "0997",
+   "description": "Admission kit and toiletries",
+   "kind": "comfort",
+   "billed": 4500,
+   "provider": "",
+   "network": "in"
+  }
+ ],
+ "eob": {
+  "claim_no": "PSH-26-0099812",
+  "date": "2026-11-12",
+  "before": {
+   "deductible_met": 0,
+   "oop_met": 0
+  },
+  "lines": [
+   {
+    "line_id": "L1",
+    "allowed": 210000,
+    "network": "in",
+    "deductible": 170000,
+    "copay": 40000,
+    "coinsurance": 0,
+    "not_covered": 0,
+    "plan_paid": 0,
+    "patient": 210000,
+    "remark": "ER copay applied"
+   },
+   {
+    "line_id": "L2",
+    "allowed": 61000,
+    "network": "in",
+    "deductible": 30000,
+    "copay": 0,
+    "coinsurance": 6200,
+    "not_covered": 0,
+    "plan_paid": 24800,
+    "patient": 36200,
+    "remark": ""
+   },
+   {
+    "line_id": "L3",
+    "allowed": 9200,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 1840,
+    "not_covered": 0,
+    "plan_paid": 7360,
+    "patient": 1840,
+    "remark": ""
+   },
+   {
+    "line_id": "L4",
+    "allowed": 520000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 104000,
+    "not_covered": 0,
+    "plan_paid": 416000,
+    "patient": 104000,
+    "remark": ""
+   },
+   {
+    "line_id": "L5",
+    "allowed": 680000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 136000,
+    "not_covered": 0,
+    "plan_paid": 544000,
+    "patient": 136000,
+    "remark": ""
+   },
+   {
+    "line_id": "L6",
+    "allowed": 54000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 10800,
+    "not_covered": 0,
+    "plan_paid": 43200,
+    "patient": 10800,
+    "remark": ""
+   },
+   {
+    "line_id": "L7",
+    "allowed": 135000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 27000,
+    "not_covered": 0,
+    "plan_paid": 108000,
+    "patient": 27000,
+    "remark": ""
+   },
+   {
+    "line_id": "L8",
+    "allowed": 98000,
+    "network": "out",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 98000,
+    "plan_paid": 0,
+    "patient": 98000,
+    "remark": "Out-of-network provider: not covered by your HMO"
+   },
+   {
+    "line_id": "L9",
+    "allowed": 0,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 4500,
+    "plan_paid": 0,
+    "patient": 4500,
+    "remark": "Personal comfort item: not covered"
+   }
+  ]
+ },
+ "grievance": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "expected": {
+  "expected_patient": 517940,
+  "eob_patient": 628340,
+  "overcharged": 110400,
+  "causes": [
+   "er_copay_admitted",
+   "knock_on",
+   "emergency_out_of_network"
+  ],
+  "surprise_not_owed": 290400,
+  "fair_pricing_eligible": true
+ }
+}

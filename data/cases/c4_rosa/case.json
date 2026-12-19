@@ -1,0 +1,151 @@
+{
+ "id": "c4_rosa",
+ "synthetic": true,
+ "note": "Synthetic demo case. Every person, provider, plan and company in it is fictional.",
+ "family": {
+  "contact": "Rosa Martínez (self)",
+  "language": "es",
+  "city": "Los Angeles",
+  "household": null
+ },
+ "patient": {
+  "name": "Rosa Martínez",
+  "age": 52
+ },
+ "facility": {
+  "name": "Mission Bell Endoscopy Center, Los Angeles (fictional)",
+  "network": "in",
+  "account": "MBE-30981"
+ },
+ "plan": {
+  "eoc": "poppy_state_valley_hmo_2000.txt",
+  "member_id": "PSH-6620815"
+ },
+ "encounter": {
+  "type": "Outpatient, preventive screening",
+  "emergency": false,
+  "admitted": false,
+  "from": "2026-09-15",
+  "to": "2026-09-15",
+  "diagnosis": "Encounter for screening for malignant neoplasm of colon (Z12.11); one polyp removed",
+  "consent_to_out_of_network": false
+ },
+ "bill": [
+  {
+   "id": "L1",
+   "date": "2026-09-15",
+   "code": "45385",
+   "description": "Facility fee: screening colonoscopy with polyp removal",
+   "kind": "facility",
+   "billed": 460000,
+   "provider": "",
+   "network": "in",
+   "preventive": true
+  },
+  {
+   "id": "L2",
+   "date": "2026-09-15",
+   "code": "45385",
+   "description": "Gastroenterologist: colonoscopy with polyp removal",
+   "kind": "professional",
+   "billed": 190000,
+   "provider": "Dr. Sofia Alvarez, MD (fictional)",
+   "network": "in",
+   "preventive": true
+  },
+  {
+   "id": "L3",
+   "date": "2026-09-15",
+   "code": "00812",
+   "description": "Anesthesia for screening colonoscopy",
+   "kind": "anesthesia",
+   "billed": 110000,
+   "provider": "Westside Anesthesia Medical Group (fictional)",
+   "network": "in",
+   "preventive": true
+  },
+  {
+   "id": "L4",
+   "date": "2026-09-15",
+   "code": "88305",
+   "description": "Pathology: polyp tissue exam",
+   "kind": "lab",
+   "billed": 41000,
+   "provider": "Pacific Pathology Associates (fictional)",
+   "network": "in",
+   "preventive": true
+  }
+ ],
+ "eob": {
+  "claim_no": "PSH-26-0081177",
+  "date": "2026-10-20",
+  "before": {
+   "deductible_met": 0,
+   "oop_met": 0
+  },
+  "lines": [
+   {
+    "line_id": "L1",
+    "allowed": 148000,
+    "network": "in",
+    "deductible": 148000,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 0,
+    "plan_paid": 0,
+    "patient": 148000,
+    "remark": "Diagnostic: polyp removed"
+   },
+   {
+    "line_id": "L2",
+    "allowed": 52000,
+    "network": "in",
+    "deductible": 52000,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 0,
+    "plan_paid": 0,
+    "patient": 52000,
+    "remark": "Diagnostic: polyp removed"
+   },
+   {
+    "line_id": "L3",
+    "allowed": 36000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 7200,
+    "not_covered": 0,
+    "plan_paid": 28800,
+    "patient": 7200,
+    "remark": "Diagnostic: polyp removed"
+   },
+   {
+    "line_id": "L4",
+    "allowed": 8500,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 1700,
+    "not_covered": 0,
+    "plan_paid": 6800,
+    "patient": 1700,
+    "remark": "Diagnostic: polyp removed"
+   }
+  ]
+ },
+ "grievance": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "expected": {
+  "expected_patient": 0,
+  "eob_patient": 208900,
+  "overcharged": 208900,
+  "causes": [
+   "preventive"
+  ],
+  "surprise_not_owed": 0,
+  "fair_pricing_eligible": false
+ }
+}

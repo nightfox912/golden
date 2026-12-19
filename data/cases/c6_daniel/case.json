@@ -1,0 +1,215 @@
+{
+ "id": "c6_daniel",
+ "synthetic": true,
+ "note": "Synthetic demo case. Every person, provider, plan and company in it is fictional.",
+ "family": {
+  "contact": "Daniel Okafor (self)",
+  "language": "en",
+  "city": "Sacramento",
+  "household": {
+   "size": 4,
+   "income": 3450000
+  }
+ },
+ "patient": {
+  "name": "Daniel Okafor",
+  "age": 39
+ },
+ "facility": {
+  "name": "Capitol Park Hospital, Sacramento (fictional)",
+  "network": "in",
+  "account": "CPH-0092217"
+ },
+ "plan": {
+  "eoc": "sequoia_bay_hmo_1500.txt",
+  "member_id": "SHP-3390012"
+ },
+ "encounter": {
+  "type": "Emergency, admitted as inpatient",
+  "emergency": true,
+  "admitted": true,
+  "from": "2026-09-21",
+  "to": "2026-09-24",
+  "diagnosis": "Cellulitis of right lower limb (L03.115)",
+  "consent_to_out_of_network": false
+ },
+ "bill": [
+  {
+   "id": "L1",
+   "date": "2026-09-21",
+   "code": "0450",
+   "description": "Emergency room visit, level 4",
+   "kind": "er",
+   "billed": 320000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L2",
+   "date": "2026-09-21",
+   "code": "0120",
+   "description": "Room and board, 3 days",
+   "kind": "room",
+   "billed": 1170000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L3",
+   "date": "2026-09-21",
+   "code": "0250",
+   "description": "Pharmacy: IV antibiotics",
+   "kind": "pharmacy",
+   "billed": 286000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L4",
+   "date": "2026-09-21",
+   "code": "0300",
+   "description": "Laboratory panel",
+   "kind": "lab",
+   "billed": 94000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L5",
+   "date": "2026-09-22",
+   "code": "85025",
+   "description": "Blood count (CBC) with differential",
+   "kind": "lab",
+   "billed": 14200,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L6",
+   "date": "2026-09-22",
+   "code": "85025",
+   "description": "Blood count (CBC) with differential",
+   "kind": "lab",
+   "billed": 14200,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L7",
+   "date": "2026-09-21",
+   "code": "99222",
+   "description": "Hospitalist: admission and daily visits",
+   "kind": "professional",
+   "billed": 128000,
+   "provider": "Dr. Priya Shah, MD (fictional)",
+   "network": "in"
+  }
+ ],
+ "eob": {
+  "claim_no": "SHP-26-2201934",
+  "date": "2026-10-28",
+  "before": {
+   "deductible_met": 0,
+   "oop_met": 0
+  },
+  "lines": [
+   {
+    "line_id": "L1",
+    "allowed": 140000,
+    "network": "in",
+    "deductible": 140000,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 0,
+    "plan_paid": 0,
+    "patient": 140000,
+    "remark": ""
+   },
+   {
+    "line_id": "L2",
+    "allowed": 615000,
+    "network": "in",
+    "deductible": 10000,
+    "copay": 0,
+    "coinsurance": 181500,
+    "not_covered": 0,
+    "plan_paid": 423500,
+    "patient": 191500,
+    "remark": ""
+   },
+   {
+    "line_id": "L3",
+    "allowed": 82000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 24600,
+    "not_covered": 0,
+    "plan_paid": 57400,
+    "patient": 24600,
+    "remark": ""
+   },
+   {
+    "line_id": "L4",
+    "allowed": 18000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 5400,
+    "not_covered": 0,
+    "plan_paid": 12600,
+    "patient": 5400,
+    "remark": ""
+   },
+   {
+    "line_id": "L5",
+    "allowed": 2800,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 840,
+    "not_covered": 0,
+    "plan_paid": 1960,
+    "patient": 840,
+    "remark": ""
+   },
+   {
+    "line_id": "L6",
+    "allowed": 2800,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 840,
+    "not_covered": 0,
+    "plan_paid": 1960,
+    "patient": 840,
+    "remark": ""
+   },
+   {
+    "line_id": "L7",
+    "allowed": 47000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 14100,
+    "not_covered": 0,
+    "plan_paid": 32900,
+    "patient": 14100,
+    "remark": ""
+   }
+  ]
+ },
+ "grievance": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "expected": {
+  "expected_patient": 377280,
+  "eob_patient": 377280,
+  "overcharged": 0,
+  "causes": [],
+  "surprise_not_owed": 0,
+  "fair_pricing_eligible": true,
+  "duplicates": 1
+ }
+}

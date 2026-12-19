@@ -1,0 +1,149 @@
+{
+ "id": "c2_kevin",
+ "synthetic": true,
+ "note": "Synthetic demo case. Every person, provider, plan and company in it is fictional.",
+ "family": {
+  "contact": "Kevin O'Brien (self)",
+  "language": "en",
+  "city": "San Jose",
+  "household": null
+ },
+ "patient": {
+  "name": "Kevin O'Brien",
+  "age": 52
+ },
+ "facility": {
+  "name": "Coyote Creek Surgery Center, San Jose (fictional)",
+  "network": "in",
+  "account": "CCSC-77120"
+ },
+ "plan": {
+  "eoc": "redwood_coast_ppo_3500.txt",
+  "member_id": "RCI-880312-01"
+ },
+ "encounter": {
+  "type": "Outpatient surgery, scheduled",
+  "emergency": false,
+  "admitted": false,
+  "from": "2026-08-19",
+  "to": "2026-08-19",
+  "diagnosis": "Tear of medial meniscus, right knee (S83.241A)",
+  "consent_to_out_of_network": false
+ },
+ "bill": [
+  {
+   "id": "L1",
+   "date": "2026-08-19",
+   "code": "29881",
+   "description": "Outpatient surgery facility fee: knee arthroscopy with meniscectomy",
+   "kind": "facility",
+   "billed": 1840000,
+   "provider": "",
+   "network": "in"
+  },
+  {
+   "id": "L2",
+   "date": "2026-08-19",
+   "code": "29881",
+   "description": "Surgeon: knee arthroscopy with meniscectomy",
+   "kind": "professional",
+   "billed": 560000,
+   "provider": "Dr. Marcus Lee, MD (fictional)",
+   "network": "in"
+  },
+  {
+   "id": "L3",
+   "date": "2026-08-19",
+   "code": "01400",
+   "description": "Anesthesia for knee surgery",
+   "kind": "anesthesia",
+   "billed": 280000,
+   "provider": "Bayside Anesthesia Group (fictional)",
+   "network": "out"
+  },
+  {
+   "id": "L4",
+   "date": "2026-08-19",
+   "code": "L1832",
+   "description": "Knee brace, hinged",
+   "kind": "dme",
+   "billed": 64000,
+   "provider": "",
+   "network": "in"
+  }
+ ],
+ "eob": {
+  "claim_no": "RCI-26-5530147",
+  "date": "2026-09-24",
+  "before": {
+   "deductible_met": 350000,
+   "oop_met": 412000,
+   "oon_deductible_met": 0,
+   "oon_oop_met": 0
+  },
+  "lines": [
+   {
+    "line_id": "L1",
+    "allowed": 790000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 158000,
+    "not_covered": 0,
+    "plan_paid": 632000,
+    "patient": 158000,
+    "remark": ""
+   },
+   {
+    "line_id": "L2",
+    "allowed": 185000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 37000,
+    "not_covered": 0,
+    "plan_paid": 148000,
+    "patient": 37000,
+    "remark": ""
+   },
+   {
+    "line_id": "L3",
+    "allowed": 112000,
+    "network": "out",
+    "deductible": 112000,
+    "copay": 0,
+    "coinsurance": 0,
+    "not_covered": 0,
+    "plan_paid": 0,
+    "patient": 112000,
+    "remark": "Out-of-network deductible applied"
+   },
+   {
+    "line_id": "L4",
+    "allowed": 31000,
+    "network": "in",
+    "deductible": 0,
+    "copay": 0,
+    "coinsurance": 6200,
+    "not_covered": 0,
+    "plan_paid": 24800,
+    "patient": 6200,
+    "remark": ""
+   }
+  ]
+ },
+ "grievance": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "expected": {
+  "expected_patient": 223600,
+  "eob_patient": 313200,
+  "overcharged": 89600,
+  "causes": [
+   "surprise_bill"
+  ],
+  "surprise_not_owed": 257600,
+  "fair_pricing_eligible": false
+ }
+}
