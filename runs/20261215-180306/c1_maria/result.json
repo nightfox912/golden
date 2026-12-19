@@ -1,0 +1,575 @@
+{
+ "case_id": "c1_maria",
+ "today": "2026-12-13",
+ "inputs_dir": "data/cases/c1_maria/inputs",
+ "case": {
+  "patient": "María Hernández",
+  "member_id": "PSH-4471902",
+  "family": {
+   "contact": "María Hernández (self)",
+   "language": "es",
+   "city": "Fresno",
+   "household": {
+    "size": 3,
+    "income": 4100000
+   }
+  }
+ },
+ "facility": {
+  "name": "Valley Oak Medical Center, Fresno (fictional)",
+  "network": "in",
+  "account": "VO-2026-118734"
+ },
+ "encounter": {
+  "type": "Emergency, admitted as inpatient",
+  "emergency": true,
+  "admitted": true,
+  "from": "2026-10-03",
+  "to": "2026-10-05",
+  "diagnosis": "Acute appendicitis (K35.80)",
+  "consent_to_out_of_network": false,
+  "facility_network": "in"
+ },
+ "plan": {
+  "name": "Poppy State Health Plan, Valley HMO 2000",
+  "regulator": "DMHC",
+  "market": "individual",
+  "deductible": 200000,
+  "oop_max": 870000,
+  "coinsurance_pct": 20.0,
+  "er_copay": 40000,
+  "er_copay_waived_if_admitted": true,
+  "out_of_network_covered": false,
+  "quotes": {
+   "deductible": "The calendar year deductible is $2,000 per member.",
+   "oop_max": "The out-of-pocket maximum is $8,700 per member per calendar year.",
+   "coinsurance": "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment.",
+   "er_copay": "You pay a $400 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.",
+   "preventive": "You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations.",
+   "out_of_network": "Except for emergency services and as required by law, services from providers who are not Plan Providers are not covered.",
+   "exclusions": "Personal comfort items, such as television, telephone, guest meals, and personal hygiene or admission kits, are not covered.",
+   "rx_generic": "Generic drugs: $15 copayment per 30-day supply.",
+   "rx_brand": "Preferred brand drugs: $60 copayment per 30-day supply."
+  },
+  "quotes_verified_in_eoc": true,
+  "not_stated_in_eoc": []
+ },
+ "eob": {
+  "claim_no": "PSH-26-0099812",
+  "date": "2026-11-12",
+  "before": {
+   "deductible_met": 0,
+   "oop_met": 0,
+   "oon_deductible_met": 0,
+   "oon_oop_met": 0
+  }
+ },
+ "reading": {},
+ "audit": {
+  "expected_patient": 517940,
+  "eob_patient": 628340,
+  "overcharged": 110400,
+  "causes": [
+   "er_copay_admitted",
+   "knock_on",
+   "emergency_out_of_network"
+  ],
+  "surprise_bills": [
+   {
+    "line_id": "L8",
+    "date": "2026-10-04",
+    "provider": "Central Valley Anesthesia Partners (fictional)",
+    "description": "Anesthesia for abdominal surgery",
+    "billed": 310000,
+    "may_collect": 19600,
+    "not_owed": 290400,
+    "why": "emergency",
+    "law": "the federal No Surprises Act (42 U.S.C. 300gg-111) and Health and Safety Code section 1371.4"
+   }
+  ],
+  "questions": [],
+  "lines": [
+   {
+    "line_id": "L1",
+    "date": "2026-10-03",
+    "code": "0450",
+    "description": "Emergency room visit, level 4",
+    "kind": "er",
+    "provider": "",
+    "network": "in",
+    "billed": 385000,
+    "allowed": 210000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 210000,
+    "expected_patient": 202000,
+    "eob": {
+     "line_id": "L1",
+     "allowed": 210000,
+     "network": "in",
+     "deductible": 170000,
+     "copay": 40000,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_paid": 0,
+     "patient": 210000,
+     "remark": "ER copay applied"
+    },
+    "expected": {
+     "deductible": 200000,
+     "copay": 0,
+     "coinsurance": 2000,
+     "not_covered": 0,
+     "plan_pays": 8000
+    },
+    "verdict": "overcharged",
+    "at_stake": 8000,
+    "cause": "er_copay_admitted",
+    "reasons": [
+     "No emergency room copay: it is waived when you are admitted",
+     "In-network: $2,000.00 to the deductible, then 20% coinsurance on $100.00 = $20.00"
+    ],
+    "clauses": [
+     "You pay a $400 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.",
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L2",
+    "date": "2026-10-03",
+    "code": "74177",
+    "description": "CT abdomen and pelvis with contrast",
+    "kind": "imaging",
+    "provider": "",
+    "network": "in",
+    "billed": 294000,
+    "allowed": 61000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 36200,
+    "expected_patient": 12200,
+    "eob": {
+     "line_id": "L2",
+     "allowed": 61000,
+     "network": "in",
+     "deductible": 30000,
+     "copay": 0,
+     "coinsurance": 6200,
+     "not_covered": 0,
+     "plan_paid": 24800,
+     "patient": 36200,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 12200,
+     "not_covered": 0,
+     "plan_pays": 48800
+    },
+    "verdict": "overcharged",
+    "at_stake": 24000,
+    "cause": "knock_on",
+    "reasons": [
+     "In-network: 20% coinsurance on $610.00 = $122.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L3",
+    "date": "2026-10-03",
+    "code": "0300",
+    "description": "Laboratory: metabolic panel and blood count",
+    "kind": "lab",
+    "provider": "",
+    "network": "in",
+    "billed": 48600,
+    "allowed": 9200,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 1840,
+    "expected_patient": 1840,
+    "eob": {
+     "line_id": "L3",
+     "allowed": 9200,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 1840,
+     "not_covered": 0,
+     "plan_paid": 7360,
+     "patient": 1840,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 1840,
+     "not_covered": 0,
+     "plan_pays": 7360
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $92.00 = $18.40"
+    ],
+    "clauses": [
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L4",
+    "date": "2026-10-03",
+    "code": "0120",
+    "description": "Room and board, semi-private, 2 days",
+    "kind": "room",
+    "provider": "",
+    "network": "in",
+    "billed": 980000,
+    "allowed": 520000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 104000,
+    "expected_patient": 104000,
+    "eob": {
+     "line_id": "L4",
+     "allowed": 520000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 104000,
+     "not_covered": 0,
+     "plan_paid": 416000,
+     "patient": 104000,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 104000,
+     "not_covered": 0,
+     "plan_pays": 416000
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $5,200.00 = $1,040.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L5",
+    "date": "2026-10-04",
+    "code": "0360",
+    "description": "Operating room services",
+    "kind": "facility",
+    "provider": "",
+    "network": "in",
+    "billed": 1420000,
+    "allowed": 680000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 136000,
+    "expected_patient": 136000,
+    "eob": {
+     "line_id": "L5",
+     "allowed": 680000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 136000,
+     "not_covered": 0,
+     "plan_paid": 544000,
+     "patient": 136000,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 136000,
+     "not_covered": 0,
+     "plan_pays": 544000
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $6,800.00 = $1,360.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L6",
+    "date": "2026-10-04",
+    "code": "0250",
+    "description": "Pharmacy",
+    "kind": "pharmacy",
+    "provider": "",
+    "network": "in",
+    "billed": 196000,
+    "allowed": 54000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 10800,
+    "expected_patient": 10800,
+    "eob": {
+     "line_id": "L6",
+     "allowed": 54000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 10800,
+     "not_covered": 0,
+     "plan_paid": 43200,
+     "patient": 10800,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 10800,
+     "not_covered": 0,
+     "plan_pays": 43200
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $540.00 = $108.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L7",
+    "date": "2026-10-04",
+    "code": "44970",
+    "description": "Laparoscopic appendectomy, surgeon",
+    "kind": "professional",
+    "provider": "Dr. Elena Ruiz, MD (fictional)",
+    "network": "in",
+    "billed": 420000,
+    "allowed": 135000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 27000,
+    "expected_patient": 27000,
+    "eob": {
+     "line_id": "L7",
+     "allowed": 135000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 27000,
+     "not_covered": 0,
+     "plan_paid": 108000,
+     "patient": 27000,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 27000,
+     "not_covered": 0,
+     "plan_pays": 108000
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $1,350.00 = $270.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L8",
+    "date": "2026-10-04",
+    "code": "00840",
+    "description": "Anesthesia for abdominal surgery",
+    "kind": "anesthesia",
+    "provider": "Central Valley Anesthesia Partners (fictional)",
+    "network": "out",
+    "billed": 310000,
+    "allowed": 98000,
+    "tier": "in",
+    "tier_reason": "emergency",
+    "eob_patient": 98000,
+    "expected_patient": 19600,
+    "eob": {
+     "line_id": "L8",
+     "allowed": 98000,
+     "network": "out",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 98000,
+     "plan_paid": 0,
+     "patient": 98000,
+     "remark": "Out-of-network provider: not covered by your HMO"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 19600,
+     "not_covered": 0,
+     "plan_pays": 78400
+    },
+    "verdict": "overcharged",
+    "at_stake": 78400,
+    "cause": "emergency_out_of_network",
+    "reasons": [
+     "Out-of-network provider, but this was emergency care: in-network cost sharing applies, and the provider may not bill you for the rest",
+     "In-network: 20% coinsurance on $980.00 = $196.00"
+    ],
+    "clauses": [
+     "the federal No Surprises Act (42 U.S.C. 300gg-111) and Health and Safety Code section 1371.4",
+     "The calendar year deductible is $2,000 per member.",
+     "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment."
+    ]
+   },
+   {
+    "line_id": "L9",
+    "date": "2026-10-03",
+    "code": "0997",
+    "description": "Admission kit and toiletries",
+    "kind": "comfort",
+    "provider": "",
+    "network": "in",
+    "billed": 4500,
+    "allowed": 0,
+    "tier": "not_covered",
+    "tier_reason": null,
+    "eob_patient": 4500,
+    "expected_patient": 4500,
+    "eob": {
+     "line_id": "L9",
+     "allowed": 0,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 4500,
+     "plan_paid": 0,
+     "patient": 4500,
+     "remark": "Personal comfort item: not covered"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 4500,
+     "plan_pays": 0
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "A personal comfort item: the plan does not cover it"
+    ],
+    "clauses": [
+     "Personal comfort items, such as television, telephone, guest meals, and personal hygiene or admission kits, are not covered."
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "for_plan": [],
+  "for_hospital": [],
+  "for_family": []
+ },
+ "duplicates": [],
+ "fair_pricing": {
+  "eligible": true,
+  "fpl_pct": 150.1,
+  "household": 3,
+  "income": 4100000,
+  "hospital_out_of_pocket": 471340,
+  "high_cost_threshold": 410000,
+  "why": "Household of 3 with income of $41,000.00: 150.1% of the federal poverty level, within the 400% limit. Your share of the hospital's charges, $4,713.40, is more than 10% of your income ($4,100.00).",
+  "collections_wait_days": 180,
+  "law": "California Hospital Fair Pricing Act (Health and Safety Code section 127400 and following, as amended by AB 1020)"
+ },
+ "deadlines": {
+  "grievance_by": "2027-05-11",
+  "complaint_from": null
+ },
+ "grievance_status": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "messages": [
+  {
+   "to": "family",
+   "language": "es",
+   "english": "Your plan's Explanation of Benefits says you owe $6,283.40. Under your plan and California law, you owe $5,179.40, so you can ask for $1,104.00 back. The plan charged a $400.00 emergency room copay, but your plan waives it when you are admitted to the hospital, as you were. That also put your deductible on the wrong line. The anesthesiologist was not in your plan's network, but this was an emergency, so the law says you pay the in-network share: $196.00, not $980.00. Central Valley Anesthesia Partners billed you $3,100.00. The law lets them collect only $196.00 from you. Please do not pay the rest. I have prepared a letter to the plan for you to check. Please file it by May 11, 2027. Nothing is sent until you approve it.",
+   "text": "Your plan's Explanation of Benefits says you owe $6,283.40. Under your plan and California law, you owe $5,179.40, so you can ask for $1,104.00 back. The plan charged a $400.00 emergency room copay, but your plan waives it when you are admitted to the hospital, as you were. That also put your deductible on the wrong line. The anesthesiologist was not in your plan's network, but this was an emergency, so the law says you pay the in-network share: $196.00, not $980.00. Central Valley Anesthesia Partners billed you $3,100.00. The law lets them collect only $196.00 from you. Please do not pay the rest. I have prepared a letter to the plan for you to check. Please file it by May 11, 2027. Nothing is sent until you approve it.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  {
+   "to": "family",
+   "language": "es",
+   "english": "You may also qualify for Valley Oak Medical Center's financial help program, because your share of its bill is more than 10% of your household income. I have drafted the request. The hospital may not send your bill to collections for at least 180 days.",
+   "text": "You may also qualify for Valley Oak Medical Center's financial help program, because your share of its bill is more than 10% of your household income. I have drafted the request. The hospital may not send your bill to collections for at least 180 days.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  }
+ ],
+ "drafts": {
+  "grievance": "To: Poppy State Health Plan, Valley HMO 2000, Grievances and Appeals\nFrom: María Hernández · Member ID PSH-4471902 · Claim PSH-26-0099812\nRe: Explanation of Benefits dated November 12, 2026 · Emergency, admitted as inpatient at Valley Oak Medical Center, Fresno (fictional), October 3, 2026 to October 5, 2026\nSubject: Grievance: the EOB charges me $1,104.00 more than my plan allows. Please reprocess the claim.\n\nTo whom it may concern,\n\nI am filing a grievance about the Explanation of Benefits above. It puts $6,283.40 on me. Under my Evidence of\nCoverage and California law, my share is $5,179.40.\n\n1. The EOB charges a $400.00 emergency room copayment on the emergency room visit, but I was admitted directly to the hospital as an inpatient from the emergency room. My Evidence of Coverage states: \"You pay a $400 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.\"\n\n2. Because of that error, the deductible was used up on the wrong line, so the next line was charged more deductible than it should have been. The table below shows each line.\n\n3. Central Valley Anesthesia Partners (fictional) is not in the plan's network, but this was emergency care. For emergency services, my cost sharing must be the in-network amount, whoever the provider is (the federal No Surprises Act (42 U.S.C. 300gg-111) and Health and Safety Code section 1371.4). The EOB instead treats anesthesia for abdominal surgery as out-of-network.\n\n| Date | Service | Allowed | My share on the EOB | My share under the plan | Difference |\n|---|---|---|---|---|---|\n| October 3, 2026 | Emergency room visit, level 4 | $2,100.00 | $2,100.00 | $2,020.00 | $80.00 |\n| October 3, 2026 | CT abdomen and pelvis with contrast | $610.00 | $362.00 | $122.00 | $240.00 |\n| October 4, 2026 | Anesthesia for abdominal surgery | $980.00 | $980.00 | $196.00 | $784.00 |\n\nPlease reprocess the claim, send me a corrected Explanation of Benefits, and refund or credit the difference of\n$1,104.00.\n\nPlease also confirm in writing, to me and to Central Valley Anesthesia Partners (fictional), that I owe Central Valley Anesthesia Partners (fictional) no more than $196.00, my in-network cost sharing, that the plan pays the provider directly, and that what I pay counts toward my in-network deductible and out-of-pocket maximum.\n\nPlease answer in writing within 30 days.\n\nSincerely,\n[Signature]\nMaría Hernández\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "complaint": "CONSUMER COMPLAINT TO THE CALIFORNIA DEPARTMENT OF MANAGED HEALTH CARE (DMHC) HELP CENTER\nStatus: Held. The grievance must go to the plan first; the plan then has 30 days. File this if the plan does not fix the claim in that time, or within 6 months of its decision.\nCopy each answer into the DMHC's online IMR/Complaint form (or call the Help Center at 1-888-466-2219). It is free.\n\n1. Person filing: [full name, address, phone, email]. Patient: María Hernández. Relationship: [self / parent / child].\n2. Health plan: Poppy State Health Plan, Valley HMO 2000. Member ID PSH-4471902.\n3. What happened: the plan's Explanation of Benefits dated November 12, 2026 for claim PSH-26-0099812\n   charges me $6,283.40. Under my Evidence of Coverage and California law, my share is $5,179.40:\n   the plan charged an emergency room copayment although I was admitted, and my plan waives it then; the plan charged out-of-network cost sharing for emergency care, where the law requires in-network cost sharing.\n4. Grievance with the plan: filed on [date] (copy attached). Answer: [none yet].\n5. What I am asking for: that the plan reprocess the claim and refund or credit $1,104.00.\n6. Attached: the Explanation of Benefits, the itemized bills, my grievance letter and the plan's reply, if any.\n\n[Signature]          Date: [ ]\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "provider_letters": [
+   {
+    "provider": "Central Valley Anesthesia Partners (fictional)",
+    "text": "To: Central Valley Anesthesia Partners (fictional), Billing Office\nFrom: María Hernández\nRe: Anesthesia for abdominal surgery, October 4, 2026\n\nTo whom it may concern,\n\nYour bill asks me for $3,100.00. You are not in my plan's network, but this was emergency care. Under the federal No Surprises Act (42 U.S.C. 300gg-111) and Health and Safety Code section 1371.4,\nyou may collect from me only my in-network cost sharing, which is $196.00. The rest, $2,904.00,\nis not mine to pay; your payment for it comes from my plan, Poppy State Health Plan, Valley HMO 2000.\n\nI have asked the plan to reprocess the claim. Please correct your bill to $196.00, and do not send the\naccount to collections while the claim is reprocessed.\n\nSincerely,\n[Signature]\nMaría Hernández\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)"
+   }
+  ],
+  "hospital": "To: Valley Oak Medical Center, Fresno (fictional), Patient Financial Services\nFrom: María Hernández · Account VO-2026-118734\nRe: Stay of October 3, 2026 to October 5, 2026\n\nTo whom it may concern,\n\nFinancial assistance. Please send me your discount payment and charity care application. My household is 3 people with an income of $41,000.00 a year, which is 150.1% of the federal poverty level, and my share of your charges, $4,713.40, is more than 10% of that income. Under the California Hospital Fair Pricing Act (Health and Safety Code section 127400 and following, as amended by AB 1020), I believe I am eligible. Please also offer me an extended payment plan without interest, and do not report this account or begin collection while my application is considered.\n\nSincerely,\n[Signature]\nMaría Hernández\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)"
+ },
+ "approval": {
+  "status": "waiting_for_family",
+  "items": [
+   "message_1",
+   "message_2",
+   "grievance",
+   "hospital",
+   "provider_letter_1"
+  ],
+  "held": [
+   "complaint"
+  ]
+ },
+ "sie": {
+  "total_calls": 0,
+  "cached_calls": 0,
+  "total_credits": 0,
+  "by_model": {}
+ },
+ "seconds": 0.0
+}

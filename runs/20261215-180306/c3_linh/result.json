@@ -1,0 +1,507 @@
+{
+ "case_id": "c3_linh",
+ "today": "2026-12-13",
+ "inputs_dir": "data/cases/c3_linh/inputs",
+ "case": {
+  "patient": "Nguyễn Thị Linh",
+  "member_id": "SHP-2210457",
+  "family": {
+   "contact": "Trần Minh (son)",
+   "language": "vi",
+   "city": "Westminster",
+   "household": {
+    "size": 2,
+    "income": 5800000
+   }
+  }
+ },
+ "facility": {
+  "name": "Harbor Lights Medical Center, Westminster (fictional)",
+  "network": "in",
+  "account": "HL-551920"
+ },
+ "encounter": {
+  "type": "Emergency, admitted as inpatient",
+  "emergency": true,
+  "admitted": true,
+  "from": "2026-11-02",
+  "to": "2026-11-06",
+  "diagnosis": "Pneumonia, unspecified organism (J18.9)",
+  "consent_to_out_of_network": false,
+  "facility_network": "in"
+ },
+ "plan": {
+  "name": "Sequoia Health Plan, Bay HMO 1500",
+  "regulator": "DMHC",
+  "market": "small_group",
+  "deductible": 150000,
+  "oop_max": 600000,
+  "coinsurance_pct": 30.0,
+  "er_copay": 30000,
+  "er_copay_waived_if_admitted": true,
+  "out_of_network_covered": false,
+  "quotes": {
+   "deductible": "The calendar year deductible is $1,500 per member.",
+   "oop_max": "The out-of-pocket maximum is $6,000 per member per calendar year.",
+   "coinsurance": "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+   "er_copay": "You pay a $300 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.",
+   "preventive": "You pay nothing for preventive care services from Plan Providers.",
+   "out_of_network": "Except for emergency services and as required by law, services from providers who are not Plan Providers are not covered.",
+   "exclusions": "Personal comfort items, such as television, telephone, guest meals, and personal hygiene or admission kits, are not covered.",
+   "rx_generic": "Generic drugs: $10 copayment per 30-day supply.",
+   "rx_brand": "Preferred brand drugs: $50 copayment per 30-day supply."
+  },
+  "quotes_verified_in_eoc": true,
+  "not_stated_in_eoc": []
+ },
+ "eob": {
+  "claim_no": "SHP-26-3318806",
+  "date": "2026-12-01",
+  "before": {
+   "deductible_met": 150000,
+   "oop_met": 524000,
+   "oon_deductible_met": 0,
+   "oon_oop_met": 0
+  }
+ },
+ "reading": {},
+ "audit": {
+  "expected_patient": 82000,
+  "eob_patient": 375450,
+  "overcharged": 293450,
+  "causes": [
+   "oop_max"
+  ],
+  "surprise_bills": [],
+  "questions": [],
+  "lines": [
+   {
+    "line_id": "L1",
+    "date": "2026-11-02",
+    "code": "0450",
+    "description": "Emergency room visit, level 5",
+    "kind": "er",
+    "provider": "",
+    "network": "in",
+    "billed": 410000,
+    "allowed": 165000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 49500,
+    "expected_patient": 49500,
+    "eob": {
+     "line_id": "L1",
+     "allowed": 165000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 49500,
+     "not_covered": 0,
+     "plan_paid": 115500,
+     "patient": 49500,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 49500,
+     "not_covered": 0,
+     "plan_pays": 115500
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "No emergency room copay: it is waived when you are admitted",
+     "In-network: 30% coinsurance on $1,650.00 = $495.00"
+    ],
+    "clauses": [
+     "You pay a $300 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.",
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services."
+    ]
+   },
+   {
+    "line_id": "L2",
+    "date": "2026-11-02",
+    "code": "0120",
+    "description": "Room and board, 4 days",
+    "kind": "room",
+    "provider": "",
+    "network": "in",
+    "billed": 1680000,
+    "allowed": 840000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 252000,
+    "expected_patient": 26500,
+    "eob": {
+     "line_id": "L2",
+     "allowed": 840000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 252000,
+     "not_covered": 0,
+     "plan_paid": 588000,
+     "patient": 252000,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 26500,
+     "not_covered": 0,
+     "plan_pays": 813500
+    },
+    "verdict": "overcharged",
+    "at_stake": 225500,
+    "cause": "oop_max",
+    "reasons": [
+     "In-network: 30% coinsurance on $8,400.00 = $2,520.00",
+     "Out-of-pocket maximum: only $265.00 of the $6,000.00 maximum was left this year, so you owe $265.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+     "The out-of-pocket maximum is $6,000 per member per calendar year."
+    ]
+   },
+   {
+    "line_id": "L3",
+    "date": "2026-11-02",
+    "code": "0250",
+    "description": "Pharmacy",
+    "kind": "pharmacy",
+    "provider": "",
+    "network": "in",
+    "billed": 324000,
+    "allowed": 91000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 27300,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L3",
+     "allowed": 91000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 27300,
+     "not_covered": 0,
+     "plan_paid": 63700,
+     "patient": 27300,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 91000
+    },
+    "verdict": "overcharged",
+    "at_stake": 27300,
+    "cause": "oop_max",
+    "reasons": [
+     "In-network: 30% coinsurance on $910.00 = $273.00",
+     "Out-of-pocket maximum: only $0.00 of the $6,000.00 maximum was left this year, so you owe $0.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+     "The out-of-pocket maximum is $6,000 per member per calendar year."
+    ]
+   },
+   {
+    "line_id": "L4",
+    "date": "2026-11-03",
+    "code": "0410",
+    "description": "Respiratory therapy",
+    "kind": "therapy",
+    "provider": "",
+    "network": "in",
+    "billed": 118000,
+    "allowed": 39000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 11700,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L4",
+     "allowed": 39000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 11700,
+     "not_covered": 0,
+     "plan_paid": 27300,
+     "patient": 11700,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 39000
+    },
+    "verdict": "overcharged",
+    "at_stake": 11700,
+    "cause": "oop_max",
+    "reasons": [
+     "In-network: 30% coinsurance on $390.00 = $117.00",
+     "Out-of-pocket maximum: only $0.00 of the $6,000.00 maximum was left this year, so you owe $0.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+     "The out-of-pocket maximum is $6,000 per member per calendar year."
+    ]
+   },
+   {
+    "line_id": "L5",
+    "date": "2026-11-02",
+    "code": "71046",
+    "description": "Chest x-ray, 2 views",
+    "kind": "imaging",
+    "provider": "",
+    "network": "in",
+    "billed": 42000,
+    "allowed": 9500,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 2850,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L5",
+     "allowed": 9500,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 2850,
+     "not_covered": 0,
+     "plan_paid": 6650,
+     "patient": 2850,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 9500
+    },
+    "verdict": "overcharged",
+    "at_stake": 2850,
+    "cause": "oop_max",
+    "reasons": [
+     "In-network: 30% coinsurance on $95.00 = $28.50",
+     "Out-of-pocket maximum: only $0.00 of the $6,000.00 maximum was left this year, so you owe $0.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+     "The out-of-pocket maximum is $6,000 per member per calendar year."
+    ]
+   },
+   {
+    "line_id": "L6",
+    "date": "2026-11-02",
+    "code": "0300",
+    "description": "Laboratory",
+    "kind": "lab",
+    "provider": "",
+    "network": "in",
+    "billed": 135000,
+    "allowed": 26000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 7800,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L6",
+     "allowed": 26000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 7800,
+     "not_covered": 0,
+     "plan_paid": 18200,
+     "patient": 7800,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 26000
+    },
+    "verdict": "overcharged",
+    "at_stake": 7800,
+    "cause": "oop_max",
+    "reasons": [
+     "In-network: 30% coinsurance on $260.00 = $78.00",
+     "Out-of-pocket maximum: only $0.00 of the $6,000.00 maximum was left this year, so you owe $0.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+     "The out-of-pocket maximum is $6,000 per member per calendar year."
+    ]
+   },
+   {
+    "line_id": "L7",
+    "date": "2026-11-02",
+    "code": "99223",
+    "description": "Hospitalist: admission and daily visits",
+    "kind": "professional",
+    "provider": "Dr. Anh Pham, MD (fictional)",
+    "network": "in",
+    "billed": 164000,
+    "allowed": 61000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 18300,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L7",
+     "allowed": 61000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 18300,
+     "not_covered": 0,
+     "plan_paid": 42700,
+     "patient": 18300,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 61000
+    },
+    "verdict": "overcharged",
+    "at_stake": 18300,
+    "cause": "oop_max",
+    "reasons": [
+     "In-network: 30% coinsurance on $610.00 = $183.00",
+     "Out-of-pocket maximum: only $0.00 of the $6,000.00 maximum was left this year, so you owe $0.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $1,500 per member.",
+     "After you meet the deductible, you pay 30% of the allowed amount for hospital inpatient care, outpatient surgery, professional services in a hospital, imaging and laboratory services.",
+     "The out-of-pocket maximum is $6,000 per member per calendar year."
+    ]
+   },
+   {
+    "line_id": "L8",
+    "date": "2026-11-02",
+    "code": "0994",
+    "description": "Television and telephone",
+    "kind": "comfort",
+    "provider": "",
+    "network": "in",
+    "billed": 6000,
+    "allowed": 0,
+    "tier": "not_covered",
+    "tier_reason": null,
+    "eob_patient": 6000,
+    "expected_patient": 6000,
+    "eob": {
+     "line_id": "L8",
+     "allowed": 0,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 6000,
+     "plan_paid": 0,
+     "patient": 6000,
+     "remark": "Personal comfort item: not covered"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 6000,
+     "plan_pays": 0
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "A personal comfort item: the plan does not cover it"
+    ],
+    "clauses": [
+     "Personal comfort items, such as television, telephone, guest meals, and personal hygiene or admission kits, are not covered."
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "for_plan": [],
+  "for_hospital": [],
+  "for_family": []
+ },
+ "duplicates": [],
+ "fair_pricing": {
+  "eligible": false,
+  "fpl_pct": 268.0,
+  "household": 2,
+  "income": 5800000,
+  "hospital_out_of_pocket": 82000,
+  "high_cost_threshold": 580000,
+  "why": "Income is within the limit (268% of the federal poverty level), but your share of the hospital's charges ($820.00) is not above 10% of income ($5,800.00).",
+  "collections_wait_days": 180,
+  "law": "California Hospital Fair Pricing Act (Health and Safety Code section 127400 and following, as amended by AB 1020)"
+ },
+ "deadlines": {
+  "grievance_by": "2027-05-30",
+  "complaint_from": null
+ },
+ "grievance_status": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "messages": [
+  {
+   "to": "family",
+   "language": "vi",
+   "english": "Your plan's Explanation of Benefits says you owe $3,754.50. Under your plan and California law, you owe $820.00, so you can ask for $2,934.50 back. Before this stay you had already paid $5,240.00 of your $6,000.00 yearly out-of-pocket maximum, so only $760.00 was left to pay. I have prepared a letter to the plan for you to check. Please file it by May 30, 2027. Nothing is sent until you approve it.",
+   "text": "Your plan's Explanation of Benefits says you owe $3,754.50. Under your plan and California law, you owe $820.00, so you can ask for $2,934.50 back. Before this stay you had already paid $5,240.00 of your $6,000.00 yearly out-of-pocket maximum, so only $760.00 was left to pay. I have prepared a letter to the plan for you to check. Please file it by May 30, 2027. Nothing is sent until you approve it.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Vietnamese or checked by the guard model. Run with an SIE key before approving."
+   ]
+  }
+ ],
+ "drafts": {
+  "grievance": "To: Sequoia Health Plan, Bay HMO 1500, Grievances and Appeals\nFrom: Nguyễn Thị Linh · Member ID SHP-2210457 · Claim SHP-26-3318806\nRe: Explanation of Benefits dated December 1, 2026 · Emergency, admitted as inpatient at Harbor Lights Medical Center, Westminster (fictional), November 2, 2026 to November 6, 2026\nSubject: Grievance: the EOB charges me $2,934.50 more than my plan allows. Please reprocess the claim.\n\nTo whom it may concern,\n\nI am filing a grievance about the Explanation of Benefits above. It puts $3,754.50 on me. Under my Evidence of\nCoverage and California law, my share is $820.00.\n\n1. The EOB itself shows that before this claim I had paid $5,240.00 of my $6,000.00 out-of-pocket maximum, so only $760.00 was left for the year. My Evidence of Coverage states: \"The out-of-pocket maximum is $6,000 per member per calendar year.\" The EOB charges coinsurance on every line as if the maximum had not been reached.\n\n| Date | Service | Allowed | My share on the EOB | My share under the plan | Difference |\n|---|---|---|---|---|---|\n| November 2, 2026 | Room and board, 4 days | $8,400.00 | $2,520.00 | $265.00 | $2,255.00 |\n| November 2, 2026 | Pharmacy | $910.00 | $273.00 | $0.00 | $273.00 |\n| November 3, 2026 | Respiratory therapy | $390.00 | $117.00 | $0.00 | $117.00 |\n| November 2, 2026 | Chest x-ray, 2 views | $95.00 | $28.50 | $0.00 | $28.50 |\n| November 2, 2026 | Laboratory | $260.00 | $78.00 | $0.00 | $78.00 |\n| November 2, 2026 | Hospitalist: admission and daily visits | $610.00 | $183.00 | $0.00 | $183.00 |\n\nPlease reprocess the claim, send me a corrected Explanation of Benefits, and refund or credit the difference of\n$2,934.50.\n\nPlease answer in writing within 30 days.\n\nSincerely,\n[Signature]\nNguyễn Thị Linh\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "complaint": "CONSUMER COMPLAINT TO THE CALIFORNIA DEPARTMENT OF MANAGED HEALTH CARE (DMHC) HELP CENTER\nStatus: Held. The grievance must go to the plan first; the plan then has 30 days. File this if the plan does not fix the claim in that time, or within 6 months of its decision.\nCopy each answer into the DMHC's online IMR/Complaint form (or call the Help Center at 1-888-466-2219). It is free.\n\n1. Person filing: [full name, address, phone, email]. Patient: Nguyễn Thị Linh. Relationship: [self / parent / child].\n2. Health plan: Sequoia Health Plan, Bay HMO 1500. Member ID SHP-2210457.\n3. What happened: the plan's Explanation of Benefits dated December 1, 2026 for claim SHP-26-3318806\n   charges me $3,754.50. Under my Evidence of Coverage and California law, my share is $820.00:\n   the plan charged cost sharing after I had reached my out-of-pocket maximum for the year.\n4. Grievance with the plan: filed on [date] (copy attached). Answer: [none yet].\n5. What I am asking for: that the plan reprocess the claim and refund or credit $2,934.50.\n6. Attached: the Explanation of Benefits, the itemized bills, my grievance letter and the plan's reply, if any.\n\n[Signature]          Date: [ ]\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "provider_letters": [],
+  "hospital": null
+ },
+ "approval": {
+  "status": "waiting_for_family",
+  "items": [
+   "message_1",
+   "grievance"
+  ],
+  "held": [
+   "complaint"
+  ]
+ },
+ "sie": {
+  "total_calls": 0,
+  "cached_calls": 0,
+  "total_credits": 0,
+  "by_model": {}
+ },
+ "seconds": 0.0
+}

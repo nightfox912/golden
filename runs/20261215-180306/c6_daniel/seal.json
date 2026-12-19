@@ -1,0 +1,14 @@
+{
+  "case": "c6_daniel",
+  "sealed_at": "2026-12-15T18:03:06-0800",
+  "inputs": {
+    "eob.pdf": "8453436038ff24a0b55623058612c88fd5c45effcac2fcc3044912da2f276648",
+    "hospital_bill_photo.jpg": "0702549140b8bc3c91b44621ef289a8d5330c84bcfe4d23891537be61c16b94a",
+    "plan_eoc.pdf": "9efd3dfa2e9aed8c942259d8681c3a954d551a5596a0801e229f6009f7168a0d"
+  },
+  "outputs": {
+    "result.json": "780f1c308af856528fe914aa11e6129129eaf7c374f74bbede698aeaea584a9a",
+    "hospital_draft.md": "f8a47114061323d641a80b21fb8295ab6233a1c8ea494653c3d2cf93690a5a69"
+  },
+  "signature": "vTYwGld5u40I8tPVZXmd+ojnpUs49Lr39q7bGEEb1y5omSydZ7TvjqcmurPl3JbwGP+3QmwSLbtxMXJ4VxT1Cg=="
+}

@@ -1,0 +1,5 @@
+# Vercel serves only the claims desk and the case files it links to: never the code, the runs or .env
+/*
+!index.html
+!data
+!vercel.json

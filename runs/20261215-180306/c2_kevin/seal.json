@@ -1,0 +1,17 @@
+{
+  "case": "c2_kevin",
+  "sealed_at": "2026-12-15T18:03:06-0800",
+  "inputs": {
+    "anesthesia_bill_photo.jpg": "f3cb352b74d04b6b7eb258b6ff27c486b7010efcfc09950e897a18560f00e7a0",
+    "eob.pdf": "740be7245b7b6311ca9431cf3a044100860693b189e86b1464c3f0c0d0e3d067",
+    "hospital_bill_photo.jpg": "81368b480c319fec76ab702b9c90e8c19ff1b8835e26ecd9ff26a940ad441ff4",
+    "plan_eoc.pdf": "151d6c8b0898659a54753849aa2571cf6633fafba54a7d60b166fe7d466ba708"
+  },
+  "outputs": {
+    "result.json": "055f9ac14889ee3a8312fc78c79965d94e7dd6ce64e8cd87758031f24bd44a31",
+    "grievance_draft.md": "596b3a73a1b6c44eea5bb760ef08c43a58451871baba2e0b654210e86dc986ce",
+    "complaint_draft.md": "6a1e88c38b6216b020334304e81e484a6b8dba947b8335a6886b086d2d3b9b3c",
+    "provider_letter_1.md": "66b8dfc3ee0177fb0bb1b51b929eb6e26dd18ba9aeb15ef419ea25e38a97057f"
+  },
+  "signature": "3cRX4wMP5GFtOByaGRz3uDnhNbR4Ops1l6oArmH+yMcTMmKHRQBmOximpdZ+Ee7NdSIMP40aGOATMJfrQv0qCA=="
+}

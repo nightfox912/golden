@@ -1,0 +1,301 @@
+{
+ "case_id": "c4_rosa",
+ "today": "2026-12-13",
+ "inputs_dir": "data/cases/c4_rosa/inputs",
+ "case": {
+  "patient": "Rosa Martínez",
+  "member_id": "PSH-6620815",
+  "family": {
+   "contact": "Rosa Martínez (self)",
+   "language": "es",
+   "city": "Los Angeles",
+   "household": null
+  }
+ },
+ "facility": {
+  "name": "Mission Bell Endoscopy Center, Los Angeles (fictional)",
+  "network": "in",
+  "account": "MBE-30981"
+ },
+ "encounter": {
+  "type": "Outpatient, preventive screening",
+  "emergency": false,
+  "admitted": false,
+  "from": "2026-09-15",
+  "to": "2026-09-15",
+  "diagnosis": "Encounter for screening for malignant neoplasm of colon (Z12.11); one polyp removed",
+  "consent_to_out_of_network": false,
+  "facility_network": "in"
+ },
+ "plan": {
+  "name": "Poppy State Health Plan, Valley HMO 2000",
+  "regulator": "DMHC",
+  "market": "individual",
+  "deductible": 200000,
+  "oop_max": 870000,
+  "coinsurance_pct": 20.0,
+  "er_copay": 40000,
+  "er_copay_waived_if_admitted": true,
+  "out_of_network_covered": false,
+  "quotes": {
+   "deductible": "The calendar year deductible is $2,000 per member.",
+   "oop_max": "The out-of-pocket maximum is $8,700 per member per calendar year.",
+   "coinsurance": "After you meet the deductible, you pay 20% of the allowed amount for covered hospital inpatient services, outpatient surgery, professional services, imaging, laboratory services and durable medical equipment.",
+   "er_copay": "You pay a $400 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.",
+   "preventive": "You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations.",
+   "out_of_network": "Except for emergency services and as required by law, services from providers who are not Plan Providers are not covered.",
+   "exclusions": "Personal comfort items, such as television, telephone, guest meals, and personal hygiene or admission kits, are not covered.",
+   "rx_generic": "Generic drugs: $15 copayment per 30-day supply.",
+   "rx_brand": "Preferred brand drugs: $60 copayment per 30-day supply."
+  },
+  "quotes_verified_in_eoc": true,
+  "not_stated_in_eoc": []
+ },
+ "eob": {
+  "claim_no": "PSH-26-0081177",
+  "date": "2026-10-20",
+  "before": {
+   "deductible_met": 0,
+   "oop_met": 0,
+   "oon_deductible_met": 0,
+   "oon_oop_met": 0
+  }
+ },
+ "reading": {},
+ "audit": {
+  "expected_patient": 0,
+  "eob_patient": 208900,
+  "overcharged": 208900,
+  "causes": [
+   "preventive"
+  ],
+  "surprise_bills": [],
+  "questions": [],
+  "lines": [
+   {
+    "line_id": "L1",
+    "date": "2026-09-15",
+    "code": "45385",
+    "description": "Facility fee: screening colonoscopy with polyp removal",
+    "kind": "facility",
+    "provider": "",
+    "network": "in",
+    "billed": 460000,
+    "allowed": 148000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 148000,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L1",
+     "allowed": 148000,
+     "network": "in",
+     "deductible": 148000,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_paid": 0,
+     "patient": 148000,
+     "remark": "Diagnostic: polyp removed"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 148000
+    },
+    "verdict": "overcharged",
+    "at_stake": 148000,
+    "cause": "preventive",
+    "reasons": [
+     "Preventive care from an in-network provider: no cost sharing"
+    ],
+    "clauses": [
+     "You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations."
+    ]
+   },
+   {
+    "line_id": "L2",
+    "date": "2026-09-15",
+    "code": "45385",
+    "description": "Gastroenterologist: colonoscopy with polyp removal",
+    "kind": "professional",
+    "provider": "Dr. Sofia Alvarez, MD (fictional)",
+    "network": "in",
+    "billed": 190000,
+    "allowed": 52000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 52000,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L2",
+     "allowed": 52000,
+     "network": "in",
+     "deductible": 52000,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_paid": 0,
+     "patient": 52000,
+     "remark": "Diagnostic: polyp removed"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 52000
+    },
+    "verdict": "overcharged",
+    "at_stake": 52000,
+    "cause": "preventive",
+    "reasons": [
+     "Preventive care from an in-network provider: no cost sharing"
+    ],
+    "clauses": [
+     "You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations."
+    ]
+   },
+   {
+    "line_id": "L3",
+    "date": "2026-09-15",
+    "code": "00812",
+    "description": "Anesthesia for screening colonoscopy",
+    "kind": "anesthesia",
+    "provider": "Westside Anesthesia Medical Group (fictional)",
+    "network": "in",
+    "billed": 110000,
+    "allowed": 36000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 7200,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L3",
+     "allowed": 36000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 7200,
+     "not_covered": 0,
+     "plan_paid": 28800,
+     "patient": 7200,
+     "remark": "Diagnostic: polyp removed"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 36000
+    },
+    "verdict": "overcharged",
+    "at_stake": 7200,
+    "cause": "preventive",
+    "reasons": [
+     "Preventive care from an in-network provider: no cost sharing"
+    ],
+    "clauses": [
+     "You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations."
+    ]
+   },
+   {
+    "line_id": "L4",
+    "date": "2026-09-15",
+    "code": "88305",
+    "description": "Pathology: polyp tissue exam",
+    "kind": "lab",
+    "provider": "Pacific Pathology Associates (fictional)",
+    "network": "in",
+    "billed": 41000,
+    "allowed": 8500,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 1700,
+    "expected_patient": 0,
+    "eob": {
+     "line_id": "L4",
+     "allowed": 8500,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 1700,
+     "not_covered": 0,
+     "plan_paid": 6800,
+     "patient": 1700,
+     "remark": "Diagnostic: polyp removed"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_pays": 8500
+    },
+    "verdict": "overcharged",
+    "at_stake": 1700,
+    "cause": "preventive",
+    "reasons": [
+     "Preventive care from an in-network provider: no cost sharing"
+    ],
+    "clauses": [
+     "You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations."
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "for_plan": [],
+  "for_hospital": [],
+  "for_family": []
+ },
+ "duplicates": [],
+ "fair_pricing": null,
+ "deadlines": {
+  "grievance_by": "2027-04-18",
+  "complaint_from": null
+ },
+ "grievance_status": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "messages": [
+  {
+   "to": "family",
+   "language": "es",
+   "english": "Your plan's Explanation of Benefits says you owe $2,089.00. Under your plan and California law, you owe $0.00, so you can ask for $2,089.00 back. Your colonoscopy was a preventive screening. Removing a polyp during it does not change that, so you should pay nothing for it. I have prepared a letter to the plan for you to check. Please file it by April 18, 2027. Nothing is sent until you approve it.",
+   "text": "Your plan's Explanation of Benefits says you owe $2,089.00. Under your plan and California law, you owe $0.00, so you can ask for $2,089.00 back. Your colonoscopy was a preventive screening. Removing a polyp during it does not change that, so you should pay nothing for it. I have prepared a letter to the plan for you to check. Please file it by April 18, 2027. Nothing is sent until you approve it.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  }
+ ],
+ "drafts": {
+  "grievance": "To: Poppy State Health Plan, Valley HMO 2000, Grievances and Appeals\nFrom: Rosa Martínez · Member ID PSH-6620815 · Claim PSH-26-0081177\nRe: Explanation of Benefits dated October 20, 2026 · Outpatient, preventive screening at Mission Bell Endoscopy Center, Los Angeles (fictional), September 15, 2026 to September 15, 2026\nSubject: Grievance: the EOB charges me $2,089.00 more than my plan allows. Please reprocess the claim.\n\nTo whom it may concern,\n\nI am filing a grievance about the Explanation of Benefits above. It puts $2,089.00 on me. Under my Evidence of\nCoverage and California law, my share is $0.00.\n\n1. This was a screening colonoscopy. Removing a polyp during a screening colonoscopy, the anesthesia for it, and the pathology exam of the removed polyp are part of the preventive screening under federal guidance on the Affordable Care Act's preventive care rule. Preventive services from in-network providers have no cost sharing (the Affordable Care Act (42 U.S.C. 300gg-13) and Health and Safety Code section 1367.002). My Evidence of Coverage states: \"You pay nothing for preventive care services from Plan Providers, including screening colonoscopy, screening mammography and immunizations.\" The EOB instead applies the deductible and coinsurance.\n\n| Date | Service | Allowed | My share on the EOB | My share under the plan | Difference |\n|---|---|---|---|---|---|\n| September 15, 2026 | Facility fee: screening colonoscopy with polyp removal | $1,480.00 | $1,480.00 | $0.00 | $1,480.00 |\n| September 15, 2026 | Gastroenterologist: colonoscopy with polyp removal | $520.00 | $520.00 | $0.00 | $520.00 |\n| September 15, 2026 | Anesthesia for screening colonoscopy | $360.00 | $72.00 | $0.00 | $72.00 |\n| September 15, 2026 | Pathology: polyp tissue exam | $85.00 | $17.00 | $0.00 | $17.00 |\n\nPlease reprocess the claim, send me a corrected Explanation of Benefits, and refund or credit the difference of\n$2,089.00.\n\nPlease answer in writing within 30 days.\n\nSincerely,\n[Signature]\nRosa Martínez\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "complaint": "CONSUMER COMPLAINT TO THE CALIFORNIA DEPARTMENT OF MANAGED HEALTH CARE (DMHC) HELP CENTER\nStatus: Held. The grievance must go to the plan first; the plan then has 30 days. File this if the plan does not fix the claim in that time, or within 6 months of its decision.\nCopy each answer into the DMHC's online IMR/Complaint form (or call the Help Center at 1-888-466-2219). It is free.\n\n1. Person filing: [full name, address, phone, email]. Patient: Rosa Martínez. Relationship: [self / parent / child].\n2. Health plan: Poppy State Health Plan, Valley HMO 2000. Member ID PSH-6620815.\n3. What happened: the plan's Explanation of Benefits dated October 20, 2026 for claim PSH-26-0081177\n   charges me $2,089.00. Under my Evidence of Coverage and California law, my share is $0.00:\n   the plan charged cost sharing for preventive care from in-network providers, which must have none.\n4. Grievance with the plan: filed on [date] (copy attached). Answer: [none yet].\n5. What I am asking for: that the plan reprocess the claim and refund or credit $2,089.00.\n6. Attached: the Explanation of Benefits, the itemized bills, my grievance letter and the plan's reply, if any.\n\n[Signature]          Date: [ ]\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "provider_letters": [],
+  "hospital": null
+ },
+ "approval": {
+  "status": "waiting_for_family",
+  "items": [
+   "message_1",
+   "grievance"
+  ],
+  "held": [
+   "complaint"
+  ]
+ },
+ "sie": {
+  "total_calls": 0,
+  "cached_calls": 0,
+  "total_credits": 0,
+  "by_model": {}
+ },
+ "seconds": 0.0
+}

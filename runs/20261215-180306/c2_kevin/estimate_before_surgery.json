@@ -1,0 +1,77 @@
+{
+ "total": 223600,
+ "lines": [
+  {
+   "id": "L1",
+   "description": "Outpatient surgery facility fee: knee arthroscopy with meniscectomy",
+   "patient": 158000,
+   "may_collect": 158000,
+   "tier": "in",
+   "why": null
+  },
+  {
+   "id": "L2",
+   "description": "Surgeon: knee arthroscopy with meniscectomy",
+   "patient": 37000,
+   "may_collect": 37000,
+   "tier": "in",
+   "why": null
+  },
+  {
+   "id": "L3",
+   "description": "Anesthesia for knee surgery",
+   "patient": 22400,
+   "may_collect": 22400,
+   "tier": "in",
+   "why": "surprise_bill"
+  },
+  {
+   "id": "L4",
+   "description": "Knee brace, hinged",
+   "patient": 6200,
+   "may_collect": 6200,
+   "tier": "in",
+   "why": null
+  }
+ ],
+ "warnings": [
+  "Bayside Anesthesia Group (fictional) is out of network. Without a signed consent form you pay the in-network share: about $2,236.00 in all. If you sign one, you could owe up to $4,812.00. You do not have to sign it; you can ask for an in-network provider instead."
+ ],
+ "if_consent_signed": {
+  "total": 481200,
+  "lines": [
+   {
+    "id": "L1",
+    "description": "Outpatient surgery facility fee: knee arthroscopy with meniscectomy",
+    "patient": 158000,
+    "may_collect": 158000,
+    "tier": "in",
+    "why": null
+   },
+   {
+    "id": "L2",
+    "description": "Surgeon: knee arthroscopy with meniscectomy",
+    "patient": 37000,
+    "may_collect": 37000,
+    "tier": "in",
+    "why": null
+   },
+   {
+    "id": "L3",
+    "description": "Anesthesia for knee surgery",
+    "patient": 112000,
+    "may_collect": 280000,
+    "tier": "out",
+    "why": null
+   },
+   {
+    "id": "L4",
+    "description": "Knee brace, hinged",
+    "patient": 6200,
+    "may_collect": 6200,
+    "tier": "in",
+    "why": null
+   }
+  ]
+ }
+}

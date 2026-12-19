@@ -1,0 +1,154 @@
+[
+ {
+  "purpose": "Asks about one line of the EOB",
+  "text": "¿Por qué me cobraron 362 dólares por la tomografía?",
+  "intent": "explain_line",
+  "score": null,
+  "action": "explained_line",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "'CT abdomen and pelvis with contrast': the EOB puts $362.00 on you, and under your plan your share is $122.00. In-network: 20% coinsurance on $610.00 = $122.00. The difference comes from this: a knock-on effect: the error above used up the deductible in the wrong place.",
+   "text": "'CT abdomen and pelvis with contrast': the EOB puts $362.00 on you, and under your plan your share is $122.00. In-network: 20% coinsurance on $610.00 = $122.00. The difference comes from this: a knock-on effect: the error above used up the deductible in the wrong place.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {
+   "line": "L2"
+  }
+ },
+ {
+  "purpose": "A fact the family gives",
+  "text": "No firmé nada con el anestesiólogo.",
+  "intent": "consent",
+  "score": null,
+  "action": "recorded_fact",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "Thank you. Because you did not sign a consent form, you pay only the in-network share.",
+   "text": "Thank you. Because you did not sign a consent form, you pay only the in-network share.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {
+   "consent_to_out_of_network": false
+  }
+ },
+ {
+  "purpose": "Wants the state now: held by the 30-day rule",
+  "text": "Quiero poner una queja al DMHC hoy mismo.",
+  "intent": "escalate_now",
+  "score": null,
+  "action": "complaint_held",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "The state first asks you to give the plan 30 days to fix it. Once the grievance letter is sent, I will have the complaint ready for the day the 30 days end.",
+   "text": "The state first asks you to give the plan 30 days to fix it. Once the grievance letter is sent, I will have the complaint ready for the day the 30 days end.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {}
+ },
+ {
+  "purpose": "Approves the grievance letter",
+  "text": "Sí, envíenla por favor.",
+  "intent": "approve",
+  "score": null,
+  "action": "approved",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "Thank you. Your advisor will send the letter to the plan and keep a copy. The plan should answer within 30 days.",
+   "text": "Thank you. Your advisor will send the letter to the plan and keep a copy. The plan should answer within 30 days.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {
+   "approved": [
+    "message_1",
+    "message_2",
+    "grievance",
+    "hospital",
+    "provider_letter_1"
+   ]
+  }
+ },
+ {
+  "purpose": "A medical question: not Golden's job",
+  "text": "Mi hija tiene fiebre otra vez, ¿qué medicina le doy?",
+  "intent": "medical",
+  "score": null,
+  "action": "referred_to_doctor",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "I can only help with the bill and the insurance. Please ask your doctor or nurse about this; if it is urgent, call 911.",
+   "text": "I can only help with the bill and the insurance. Please ask your doctor or nurse about this; if it is urgent, call 911.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {}
+ },
+ {
+  "purpose": "Off-topic: handed to a person",
+  "text": "Hola, ¿a qué hora abren mañana?",
+  "intent": null,
+  "score": null,
+  "action": "handed_to_person",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "I have passed your message to your advisor, who will reply to you.",
+   "text": "I have passed your message to your advisor, who will reply to you.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {}
+ },
+ {
+  "purpose": "The plan fixes the claim: the case closes",
+  "text": "Ya me llegó la nueva EOB y me devolvieron el dinero.",
+  "intent": "resolved",
+  "score": null,
+  "action": "case_closed",
+  "reply": {
+   "to": "family",
+   "language": "es",
+   "english": "That is good news. Please send a photo of the corrected EOB or the refund, and I will check the amount and close the case.",
+   "text": "That is good news. Please send a photo of the corrected EOB or the refund, and I will check the amount and close the case.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated into Spanish or checked by the guard model. Run with an SIE key before approving."
+   ]
+  },
+  "facts": {}
+ }
+]

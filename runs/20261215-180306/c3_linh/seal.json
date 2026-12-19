@@ -1,0 +1,15 @@
+{
+  "case": "c3_linh",
+  "sealed_at": "2026-12-15T18:03:06-0800",
+  "inputs": {
+    "eob.pdf": "a1d2f5e778fe961a832873de6617c1345b30815bb3eed5751e2249fb15fa5d0b",
+    "hospital_bill_photo.jpg": "0c160a573e8a1d8c6f5818cb728ae56254a7dc8ec429de9f97a7441109921619",
+    "plan_eoc.pdf": "661e5a172f10a9b6cc1137cb054f4c622e07b57715b7a4d5af642d7d11dc6b79"
+  },
+  "outputs": {
+    "result.json": "ef7bf6295fca2980e6d03235dd2898bb969fe4176ae5c6d1db39a5f1b3b93f69",
+    "grievance_draft.md": "2810feb2b8c2528533143c3afe3d09dea7c6e12dd98ca14d01f9f61ef16bff16",
+    "complaint_draft.md": "13714520130e39a9b29719181ab0a06f2dafe5164972216d6f555b2411f51ac9"
+  },
+  "signature": "A6JpVC6cTOnU5kJY0ZnI1FUfqIHFJvgU6PbTKMIbu7w6/TqZpO6N6boNugzz4fuq2utytpvCqqWYb7fXsrQvBA=="
+}

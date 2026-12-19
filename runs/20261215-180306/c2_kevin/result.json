@@ -1,0 +1,326 @@
+{
+ "case_id": "c2_kevin",
+ "today": "2026-12-13",
+ "inputs_dir": "data/cases/c2_kevin/inputs",
+ "case": {
+  "patient": "Kevin O'Brien",
+  "member_id": "RCI-880312-01",
+  "family": {
+   "contact": "Kevin O'Brien (self)",
+   "language": "en",
+   "city": "San Jose",
+   "household": null
+  }
+ },
+ "facility": {
+  "name": "Coyote Creek Surgery Center, San Jose (fictional)",
+  "network": "in",
+  "account": "CCSC-77120"
+ },
+ "encounter": {
+  "type": "Outpatient surgery, scheduled",
+  "emergency": false,
+  "admitted": false,
+  "from": "2026-08-19",
+  "to": "2026-08-19",
+  "diagnosis": "Tear of medial meniscus, right knee (S83.241A)",
+  "consent_to_out_of_network": false,
+  "facility_network": "in"
+ },
+ "plan": {
+  "name": "Redwood Coast Insurance Company, Coast PPO 3500",
+  "regulator": "CDI",
+  "market": "large_group",
+  "deductible": 350000,
+  "oop_max": 700000,
+  "coinsurance_pct": 20.0,
+  "er_copay": 35000,
+  "er_copay_waived_if_admitted": true,
+  "out_of_network_covered": true,
+  "quotes": {
+   "deductible": "The calendar year deductible is $3,500 per person for in-network services and $7,000 per person for out-of-network services.",
+   "oop_max": "The out-of-pocket maximum is $7,000 per person for in-network services and $14,000 per person for out-of-network services.",
+   "coinsurance": "After the deductible, you pay 20% of the allowed amount for in-network services and 40% of the allowed amount for out-of-network services.",
+   "er_copay": "You pay a $350 copayment per visit for emergency room facility services. The emergency room copayment is waived if you are admitted directly to the hospital as an inpatient.",
+   "preventive": "You pay nothing for preventive care services from in-network providers.",
+   "out_of_network": "Services from out-of-network providers are covered at the out-of-network cost sharing in Part A.",
+   "exclusions": "Personal comfort items, such as television, telephone, guest meals, and personal hygiene or admission kits, are not covered.",
+   "rx_generic": "Generic drugs: $10 copayment per 30-day supply.",
+   "rx_brand": "Preferred brand drugs: $75 copayment per 30-day supply.",
+   "rx_insulin": "Insulin: you pay no more than $35 for a 30-day supply, as California law requires."
+  },
+  "quotes_verified_in_eoc": true,
+  "not_stated_in_eoc": []
+ },
+ "eob": {
+  "claim_no": "RCI-26-5530147",
+  "date": "2026-09-24",
+  "before": {
+   "deductible_met": 350000,
+   "oop_met": 412000,
+   "oon_deductible_met": 0,
+   "oon_oop_met": 0
+  }
+ },
+ "reading": {},
+ "audit": {
+  "expected_patient": 223600,
+  "eob_patient": 313200,
+  "overcharged": 89600,
+  "causes": [
+   "surprise_bill"
+  ],
+  "surprise_bills": [
+   {
+    "line_id": "L3",
+    "date": "2026-08-19",
+    "provider": "Bayside Anesthesia Group (fictional)",
+    "description": "Anesthesia for knee surgery",
+    "billed": 280000,
+    "may_collect": 22400,
+    "not_owed": 257600,
+    "why": "surprise_bill",
+    "law": "California AB 72 (Health and Safety Code section 1371.9; Insurance Code section 10112.8)"
+   }
+  ],
+  "questions": [],
+  "lines": [
+   {
+    "line_id": "L1",
+    "date": "2026-08-19",
+    "code": "29881",
+    "description": "Outpatient surgery facility fee: knee arthroscopy with meniscectomy",
+    "kind": "facility",
+    "provider": "",
+    "network": "in",
+    "billed": 1840000,
+    "allowed": 790000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 158000,
+    "expected_patient": 158000,
+    "eob": {
+     "line_id": "L1",
+     "allowed": 790000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 158000,
+     "not_covered": 0,
+     "plan_paid": 632000,
+     "patient": 158000,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 158000,
+     "not_covered": 0,
+     "plan_pays": 632000
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $7,900.00 = $1,580.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $3,500 per person for in-network services and $7,000 per person for out-of-network services.",
+     "After the deductible, you pay 20% of the allowed amount for in-network services and 40% of the allowed amount for out-of-network services."
+    ]
+   },
+   {
+    "line_id": "L2",
+    "date": "2026-08-19",
+    "code": "29881",
+    "description": "Surgeon: knee arthroscopy with meniscectomy",
+    "kind": "professional",
+    "provider": "Dr. Marcus Lee, MD (fictional)",
+    "network": "in",
+    "billed": 560000,
+    "allowed": 185000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 37000,
+    "expected_patient": 37000,
+    "eob": {
+     "line_id": "L2",
+     "allowed": 185000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 37000,
+     "not_covered": 0,
+     "plan_paid": 148000,
+     "patient": 37000,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 37000,
+     "not_covered": 0,
+     "plan_pays": 148000
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $1,850.00 = $370.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $3,500 per person for in-network services and $7,000 per person for out-of-network services.",
+     "After the deductible, you pay 20% of the allowed amount for in-network services and 40% of the allowed amount for out-of-network services."
+    ]
+   },
+   {
+    "line_id": "L3",
+    "date": "2026-08-19",
+    "code": "01400",
+    "description": "Anesthesia for knee surgery",
+    "kind": "anesthesia",
+    "provider": "Bayside Anesthesia Group (fictional)",
+    "network": "out",
+    "billed": 280000,
+    "allowed": 112000,
+    "tier": "in",
+    "tier_reason": "surprise_bill",
+    "eob_patient": 112000,
+    "expected_patient": 22400,
+    "eob": {
+     "line_id": "L3",
+     "allowed": 112000,
+     "network": "out",
+     "deductible": 112000,
+     "copay": 0,
+     "coinsurance": 0,
+     "not_covered": 0,
+     "plan_paid": 0,
+     "patient": 112000,
+     "remark": "Out-of-network deductible applied"
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 22400,
+     "not_covered": 0,
+     "plan_pays": 89600
+    },
+    "verdict": "overcharged",
+    "at_stake": 89600,
+    "cause": "surprise_bill",
+    "reasons": [
+     "Out-of-network professional at an in-network facility, with no signed consent: in-network cost sharing applies, and the provider may not bill you for the rest",
+     "In-network: 20% coinsurance on $1,120.00 = $224.00"
+    ],
+    "clauses": [
+     "California AB 72 (Health and Safety Code section 1371.9; Insurance Code section 10112.8)",
+     "The calendar year deductible is $3,500 per person for in-network services and $7,000 per person for out-of-network services.",
+     "After the deductible, you pay 20% of the allowed amount for in-network services and 40% of the allowed amount for out-of-network services."
+    ]
+   },
+   {
+    "line_id": "L4",
+    "date": "2026-08-19",
+    "code": "L1832",
+    "description": "Knee brace, hinged",
+    "kind": "dme",
+    "provider": "",
+    "network": "in",
+    "billed": 64000,
+    "allowed": 31000,
+    "tier": "in",
+    "tier_reason": null,
+    "eob_patient": 6200,
+    "expected_patient": 6200,
+    "eob": {
+     "line_id": "L4",
+     "allowed": 31000,
+     "network": "in",
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 6200,
+     "not_covered": 0,
+     "plan_paid": 24800,
+     "patient": 6200,
+     "remark": ""
+    },
+    "expected": {
+     "deductible": 0,
+     "copay": 0,
+     "coinsurance": 6200,
+     "not_covered": 0,
+     "plan_pays": 24800
+    },
+    "verdict": "correct",
+    "at_stake": 0,
+    "cause": null,
+    "reasons": [
+     "In-network: 20% coinsurance on $310.00 = $62.00"
+    ],
+    "clauses": [
+     "The calendar year deductible is $3,500 per person for in-network services and $7,000 per person for out-of-network services.",
+     "After the deductible, you pay 20% of the allowed amount for in-network services and 40% of the allowed amount for out-of-network services."
+    ]
+   }
+  ]
+ },
+ "questions": {
+  "for_plan": [],
+  "for_hospital": [],
+  "for_family": []
+ },
+ "duplicates": [],
+ "fair_pricing": null,
+ "deadlines": {
+  "grievance_by": "2027-03-23",
+  "complaint_from": null
+ },
+ "grievance_status": {
+  "sent_to_plan": null,
+  "reply_received": false
+ },
+ "messages": [
+  {
+   "to": "family",
+   "language": "en",
+   "english": "Your plan's Explanation of Benefits says you owe $3,132.00. Under your plan and California law, you owe $2,236.00, so you can ask for $896.00 back. The anesthesiologist was not in your plan's network, but your surgery was at an in-network center and you did not sign a consent form, so California law says you pay the in-network share: $224.00, not $1,120.00. Bayside Anesthesia Group billed you $2,800.00. The law lets them collect only $224.00 from you. Please do not pay the rest. I have prepared a letter to the plan for you to check. Please file it by March 23, 2027. Nothing is sent until you approve it.",
+   "text": "Your plan's Explanation of Benefits says you owe $3,132.00. Under your plan and California law, you owe $2,236.00, so you can ask for $896.00 back. The anesthesiologist was not in your plan's network, but your surgery was at an in-network center and you did not sign a consent form, so California law says you pay the in-network share: $224.00, not $1,120.00. Bayside Anesthesia Group billed you $2,800.00. The law lets them collect only $224.00 from you. Please do not pay the rest. I have prepared a letter to the plan for you to check. Please file it by March 23, 2027. Nothing is sent until you approve it.",
+   "guard": "",
+   "checks": [],
+   "status": "offline_draft",
+   "hold_reasons": [
+    "Offline: not yet translated or checked by the guard model. Run with an SIE key before approving."
+   ]
+  }
+ ],
+ "drafts": {
+  "grievance": "To: Redwood Coast Insurance Company, Coast PPO 3500, Grievances and Appeals\nFrom: Kevin O'Brien · Member ID RCI-880312-01 · Claim RCI-26-5530147\nRe: Explanation of Benefits dated September 24, 2026 · Outpatient surgery, scheduled at Coyote Creek Surgery Center, San Jose (fictional), August 19, 2026 to August 19, 2026\nSubject: Complaint and request for review: the EOB charges me $896.00 more than my plan allows. Please reprocess the claim.\n\nTo whom it may concern,\n\nI am filing a complaint and request for review about the Explanation of Benefits above. It puts $3,132.00 on me. Under my Evidence of\nCoverage and California law, my share is $2,236.00.\n\n1. Bayside Anesthesia Group (fictional) is not in the plan's network, but the service was given at Coyote Creek Surgery Center, San Jose (fictional), an in-network facility, and I did not sign any consent to out-of-network billing. Under California AB 72 (Health and Safety Code section 1371.9; Insurance Code section 10112.8), I owe only the in-network cost sharing, and it counts toward my in-network deductible and out-of-pocket maximum. The EOB instead applies out-of-network cost sharing to anesthesia for knee surgery.\n\n| Date | Service | Allowed | My share on the EOB | My share under the plan | Difference |\n|---|---|---|---|---|---|\n| August 19, 2026 | Anesthesia for knee surgery | $1,120.00 | $1,120.00 | $224.00 | $896.00 |\n\nPlease reprocess the claim, send me a corrected Explanation of Benefits, and refund or credit the difference of\n$896.00.\n\nPlease also confirm in writing, to me and to Bayside Anesthesia Group (fictional), that I owe Bayside Anesthesia Group (fictional) no more than $224.00, my in-network cost sharing, that the plan pays the provider directly, and that what I pay counts toward my in-network deductible and out-of-pocket maximum.\n\nPlease answer in writing within 30 days.\n\nSincerely,\n[Signature]\nKevin O'Brien\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "complaint": "REQUEST FOR ASSISTANCE TO THE CALIFORNIA DEPARTMENT OF INSURANCE (CDI), CONSUMER SERVICES\nStatus: Held. The grievance must go to the plan first; the plan then has 30 days. File this if the plan does not fix the claim in that time, or within 6 months of its decision.\nCopy each answer into the CDI's online Request for Assistance (or call 1-800-927-4357). It is free.\n\n1. Person filing: [full name, address, phone, email]. Patient: Kevin O'Brien. Relationship: [self / parent / child].\n2. Insurance company: Redwood Coast Insurance Company, Coast PPO 3500. Member ID RCI-880312-01.\n3. What happened: the plan's Explanation of Benefits dated September 24, 2026 for claim RCI-26-5530147\n   charges me $3,132.00. Under my Evidence of Coverage and California law, my share is $2,236.00:\n   the plan charged out-of-network cost sharing for an out-of-network doctor at an in-network facility, although I signed no consent; under AB 72 I owe in-network cost sharing.\n4. Grievance with the insurer: filed on [date] (copy attached). Answer: [none yet].\n5. What I am asking for: that the plan reprocess the claim and refund or credit $896.00.\n6. Attached: the Explanation of Benefits, the itemized bills, my grievance letter and the plan's reply, if any.\n\n[Signature]          Date: [ ]\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)",
+  "provider_letters": [
+   {
+    "provider": "Bayside Anesthesia Group (fictional)",
+    "text": "To: Bayside Anesthesia Group (fictional), Billing Office\nFrom: Kevin O'Brien\nRe: Anesthesia for knee surgery, August 19, 2026\n\nTo whom it may concern,\n\nYour bill asks me for $2,800.00. You are not in my plan's network, but the service was given at Coyote Creek Surgery Center, San Jose (fictional), an in-network facility, and I did not sign any consent to out-of-network billing. Under California AB 72 (Health and Safety Code section 1371.9; Insurance Code section 10112.8),\nyou may collect from me only my in-network cost sharing, which is $224.00. The rest, $2,576.00,\nis not mine to pay; your payment for it comes from my plan, Redwood Coast Insurance Company, Coast PPO 3500.\n\nI have asked the plan to reprocess the claim. Please correct your bill to $224.00, and do not send the\naccount to collections while the claim is reprocessed.\n\nSincerely,\n[Signature]\nKevin O'Brien\n\n(Draft prepared by Golden for the family to check. Nothing is sent until they approve it.)"
+   }
+  ],
+  "hospital": null
+ },
+ "approval": {
+  "status": "waiting_for_family",
+  "items": [
+   "message_1",
+   "grievance",
+   "provider_letter_1"
+  ],
+  "held": [
+   "complaint"
+  ]
+ },
+ "sie": {
+  "total_calls": 0,
+  "cached_calls": 0,
+  "total_credits": 0,
+  "by_model": {}
+ },
+ "seconds": 0.0
+}

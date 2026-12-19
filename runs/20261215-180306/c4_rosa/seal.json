@@ -1,0 +1,15 @@
+{
+  "case": "c4_rosa",
+  "sealed_at": "2026-12-15T18:03:06-0800",
+  "inputs": {
+    "eob.pdf": "69754e8a0cdded30983688896989d3a6a4ece46b0d7d4a55fa07b4f8b0631e0b",
+    "hospital_bill_photo.jpg": "2eb6adbbf58c396c004c8f46d8677820f00753161170dfa9247e9b160efc768c",
+    "plan_eoc.pdf": "3e312fd453b4681970a4504c6fe7d2a45597354433362cb52f699a403d8aafb9"
+  },
+  "outputs": {
+    "result.json": "4a12873ad070bc4a2b3cd76adc160ae1fb66dbeabece1ba8a900309ec9c14b11",
+    "grievance_draft.md": "b3d6dad57632dab6ef9b90a3f8d5d2680900d3debd5dd1fc423eb51ce422c72f",
+    "complaint_draft.md": "8894dad32c47a366790701721eced196f53e336a12d77ac0e6012bff371c5f27"
+  },
+  "signature": "OdIwzXgVApkn9a6G74bwb21aapa2WIWYr6lX+oj+BphYiqXNJPMQ+GTmhsJ28nJDOszZfVDi5P7P+Oz62NMXCw=="
+}

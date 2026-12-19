@@ -1,0 +1,18 @@
+{
+  "case": "c1_maria",
+  "sealed_at": "2026-12-15T18:03:06-0800",
+  "inputs": {
+    "anesthesia_bill_photo.jpg": "6e5bd0f22784f1b1e4490fab6e13bcdc586c8d4f99eb59d1dd4f1c5f3ae38f94",
+    "eob.pdf": "e95431fc68f4f29f4a6e91ea276efea50a673f172bb4bf8726825a7640cb0882",
+    "hospital_bill_photo.jpg": "0c4c1be6bad8974afec26abd570d5f3c4ca486d0d7f363118981f3e2ce24ad8d",
+    "plan_eoc.pdf": "ddd601dfbd789ab03304ec74be98f352a97800fc21b5dafe24c915f23e85acd5"
+  },
+  "outputs": {
+    "result.json": "6cd1a209f2ef642b12eea6aaf5d0eaa3de0a763b42a48c8bf80d83fa2b6fe422",
+    "grievance_draft.md": "da62cdc12a59a8da67f342a42e0c9889216dceafe45fee7ae428c6a7d533f5cf",
+    "complaint_draft.md": "f969879e086c58d694a38a6c50ddacf109497bd5dfa0e45b96198732301aa905",
+    "hospital_draft.md": "019e289a127a3b2d2a56debf65457df23c7ee3f2f39d44bd946afd8b240d3736",
+    "provider_letter_1.md": "4ad800ad9dfebd1bc229d97f52e3c85f46cce5c9b858fe4c57b9cb21709625b9"
+  },
+  "signature": "4kk2Dd78V1kmr1iMPLT9o+6DbUmJP8xJNEnSmEpBBiGAZBk/2w51COagKvmoXkeeAtrdBwhJqY7GS1EhUHZBCA=="
+}

@@ -1,0 +1,14 @@
+{
+  "case": "c5_jun",
+  "sealed_at": "2026-12-15T18:03:06-0800",
+  "inputs": {
+    "eob.pdf": "be3dccde6f01fa008d36e79262f7e5f7365889b57590a04de8e4098c21bb9511",
+    "plan_eoc.pdf": "ef8f61e983e03d25edfdf2d23f630bbc5af5705f19a3f8c6fa83624fa7ad228e"
+  },
+  "outputs": {
+    "result.json": "be71e276918b714223ac9e7b5df1412254fbbefe9f065b8ca9642a232e1e4658",
+    "grievance_draft.md": "72d91f0db66794217b1f19882f157054a42aa78516bd79941224b8b12f7796fe",
+    "complaint_draft.md": "4e5e27b1945e9d6e7086c2ad5103c93109a7638fed365228fbb1ae594b873b8f"
+  },
+  "signature": "LJiZf+wAYIkrpQIsS+NWa4NgTAN5AEV9qXnZSU26gNcFZfuL7CWIvQ+M8GjNTCUgCLpL2j7QVbg3WUQlLKkmCQ=="
+}
